@@ -29,7 +29,7 @@ npm run build
 - `src/stores`: client state
 
 ## Design direction
-Hybrid light/dark storefront, orange accent, commercial-first hierarchy: promotions and shopping actions are visible, while product information and support remain clear. This is an original MacbookSG visual direction, not a reproduction of Apple's website.
+Hybrid light/dark storefront with an orange accent and a balanced commercial hierarchy: product discovery, needs-based guidance, clear product information and comparison come first, while promotions and purchase actions remain visible but secondary. This is an original MacbookSG visual direction, not a reproduction of Apple's website.
 
 ## Migration
 The legacy Vite source is retained temporarily for reference while features are migrated. The Next.js App Router is the new application entry point. Backend endpoints and authentication contracts are not changed in this scaffold.

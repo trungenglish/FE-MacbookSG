@@ -18,15 +18,15 @@ const benefits = [
 
 export default function HomePage() {
   return <>
-    <div className="bg-brand-500 py-2.5 text-center text-xs font-bold text-white sm:text-sm">Ưu đãi công nghệ đang chờ bạn khám phá <span className="mx-2 opacity-60">·</span><Link href="/products" className="underline underline-offset-4">Xem sản phẩm</Link></div>
+    <div className="border-b border-line bg-white py-2 text-center text-xs font-medium text-muted sm:text-sm">Tư vấn chọn thiết bị theo nhu cầu và ngân sách <span className="mx-2 text-brand-500">·</span><Link href="/products" className="font-bold text-brand-700 underline underline-offset-4">Khám phá danh mục</Link></div>
     <section className="overflow-hidden bg-ink text-white">
       <Container className="grid min-h-[590px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
         <div className="max-w-2xl">
           <Badge tone="orange"><Sparkles size={13}/> MacbookSG · Tech lifestyle</Badge>
-          <p className="mt-8 text-xs font-bold uppercase tracking-[.22em] text-white/45">Tìm thiết bị phù hợp với bạn</p>
+          <p className="mt-8 text-xs font-bold uppercase tracking-[.22em] text-white/45">Chọn đúng công nghệ cho nhu cầu của bạn</p>
           <h1 className="mt-5 text-5xl font-semibold leading-[1.06] tracking-[-.055em] sm:text-6xl lg:text-7xl">Nâng cấp công nghệ.<span className="block text-[#ff8a50]">Nâng tầm mỗi ngày.</span></h1>
-          <p className="mt-7 max-w-xl text-base leading-8 text-white/65 sm:text-lg">Khám phá MacBook, iPhone và phụ kiện được chọn lọc cho công việc, học tập và giải trí. Tìm đúng thiết bị, đúng ngân sách, đúng nhu cầu.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Button href="/products" size="lg">Mua sắm ngay <ArrowRight size={17}/></Button><Button href="/contact" variant="outline-dark" size="lg">Nhận tư vấn</Button></div>
+          <p className="mt-7 max-w-xl text-base leading-8 text-white/65 sm:text-lg">So sánh các dòng MacBook, iPhone, iPad và phụ kiện trong một trải nghiệm rõ ràng. Bắt đầu từ nhu cầu, cân nhắc cấu hình và chọn thiết bị phù hợp với ngân sách.</p>
+          <div className="mt-9 flex flex-wrap gap-3"><Button href="/products" size="lg">Khám phá sản phẩm <ArrowRight size={17}/></Button><Button href="/contact" variant="outline-dark" size="lg">Tư vấn chọn máy</Button></div>
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/55"><span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-brand-300"/> Tư vấn minh bạch</span><span className="inline-flex items-center gap-2"><PackageCheck size={16} className="text-brand-300"/> Hỗ trợ sau mua</span></div>
         </div>
         <div className="relative mx-auto flex h-[350px] w-full max-w-[550px] items-center justify-center sm:h-[430px]">
@@ -40,7 +40,7 @@ export default function HomePage() {
         </div>
       </Container>
     </section>
-    <section className="border-b border-line bg-white py-5"><Container className="flex flex-wrap items-center justify-between gap-3 text-sm"><p className="font-bold">Mua sắm dễ dàng, lựa chọn tự tin</p><p className="text-muted">Thông tin rõ ràng · Tư vấn tận tâm · Hỗ trợ sau mua</p></Container></section>
+    <section className="border-b border-line bg-white py-5"><Container className="grid gap-3 text-sm sm:grid-cols-3"><div><p className="font-bold">Thông tin minh bạch</p><p className="mt-1 text-muted">Thông số, tình trạng và chính sách rõ ràng.</p></div><div><p className="font-bold">So sánh dễ dàng</p><p className="mt-1 text-muted">Cân nhắc cấu hình theo nhu cầu thực tế.</p></div><div><p className="font-bold">Hỗ trợ tận tâm</p><p className="mt-1 text-muted">Đồng hành trước và sau khi mua hàng.</p></div></Container></section>
     <section className="section-space"><Container>
       <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">Danh mục sản phẩm</p><h2 className="mt-3 text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Tìm thiết bị tiếp theo.</h2><p className="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base">Khám phá những dòng sản phẩm công nghệ được quan tâm tại MacbookSG.</p></div><Link href="/products" className="focus-ring inline-flex items-center gap-2 text-sm font-bold text-brand-700">Tất cả sản phẩm <ArrowRight size={16}/></Link></div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{categories.map((item, i) => <Link key={item.name} href="/products" className="focus-ring group overflow-hidden rounded-3xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft"><div className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${item.style}`}><div className="absolute inset-0 opacity-30 [background-image:radial-gradient(#777_.7px,transparent_.7px)] [background-size:16px_16px]"/><span className="relative text-6xl font-black tracking-[-.09em] text-ink/75 transition group-hover:scale-110">{item.code}</span><span className="absolute bottom-4 right-4 text-xs font-bold text-ink/40">0{i+1}</span></div><div className="p-5"><h3 className="text-lg font-bold">{item.name}</h3><p className="mt-1 text-sm text-muted">{item.detail}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-700">Khám phá <ArrowRight size={15}/></span></div></Link>)}</div>
