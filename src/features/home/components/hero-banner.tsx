@@ -9,10 +9,10 @@ export function HeroBanner() {
       <div className="absolute inset-y-0 right-0 -z-10 w-[62%] bg-gradient-to-l from-transparent via-white/10 to-transparent" />
       <Container className="grid min-h-[390px] items-center gap-6 py-12 md:min-h-[430px] md:grid-cols-[.92fr_1.08fr] md:py-14">
         <div className="relative z-10 max-w-xl">
-          <p className="text-xs font-bold uppercase tracking-[.12em] text-brand-accessible">| Công nghệ vượt trội</p>
+          <p className="text-xs font-bold uppercase tracking-[.12em] text-brand-700">| Công nghệ vượt trội</p>
           <h1 className="mt-4 font-display text-[38px] font-extrabold leading-[1.08] tracking-[-.055em] text-ink sm:text-5xl lg:text-[54px]">Chọn công nghệ.<br/>Mở lối tương lai.</h1>
           <p className="mt-5 max-w-md text-sm leading-6 text-muted sm:text-base">Khám phá MacBook, laptop và phụ kiện chính hãng với trải nghiệm mua sắm tốt nhất.</p>
-          <Link href="/products" className="focus-ring mt-7 inline-flex min-h-11 items-center gap-3 rounded-full bg-brand-accessible px-6 text-sm font-bold text-white transition-colors hover:bg-[#9A3412]">Khám phá sản phẩm <ArrowRight size={17}/></Link>
+          <Link href="/products" className="focus-ring mt-7 inline-flex min-h-11 items-center gap-3 rounded-full bg-brand-700 px-6 text-sm font-bold text-white transition-colors hover:bg-[#9A3412]">Khám phá sản phẩm <ArrowRight size={17}/></Link>
         </div>
         <div className="relative min-h-[220px] sm:min-h-[290px]">
           <div className="absolute inset-0 rounded-full bg-orange-300/20 blur-3xl"/>
