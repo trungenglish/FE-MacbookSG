@@ -27,6 +27,10 @@ interface AuthContextValue {
   setUser: Dispatch<SetStateAction<AuthState>>;
 }
 
+interface AuthWrapperProps {
+  children: ReactNode;
+}
+
 const defaultAuthState: AuthState = {
   isAuthenticated: false,
   user: { email: "", name: "", phone: "", city: "" },
@@ -38,10 +42,6 @@ export const AuthContext = createContext<AuthContextValue>({
   setUser: () => undefined,
 });
 
-interface AuthWrapperProps {
-  children: ReactNode;
-}
-
 export const AuthWrapper = ({ children }: AuthWrapperProps) => {
   const [user, setUser] = useState<AuthState>(defaultAuthState);
 
@@ -49,12 +49,25 @@ export const AuthWrapper = ({ children }: AuthWrapperProps) => {
     try {
       const savedUser = window.localStorage.getItem("user");
       if (savedUser) {
-        const parsed = JSON.parse(savedUser) as Partial<AuthState>;
-        if (parsed.isAuthenticated && parsed.user) {
+        const parsed: unknown = JSON.parse(savedUser);
+        if (
+          typeof parsed === "object" &&
+          parsed !== null &&
+          "isAuthenticated" in parsed &&
+          "user" in parsed &&
+          parsed.isAuthenticated === true &&
+          typeof parsed.user === "object" &&
+          parsed.user !== null
+        ) {
+          const profile = parsed.user as Partial<AuthUserProfile>;
           setUser({
-            ...defaultAuthState,
-            ...parsed,
-            user: { ...defaultAuthState.user, ...parsed.user },
+            isAuthenticated: true,
+            user: {
+              email: profile.email ?? "",
+              name: profile.name ?? "",
+              phone: profile.phone ?? "",
+              city: profile.city ?? "",
+            },
             appLoading: false,
           });
           return;
@@ -63,7 +76,7 @@ export const AuthWrapper = ({ children }: AuthWrapperProps) => {
     } catch {
       window.localStorage.removeItem("user");
     }
-    setUser((current) => ({ ...current, appLoading: false }));
+    setUser({ ...defaultAuthState, appLoading: false });
   }, []);
 
   useEffect(() => {
