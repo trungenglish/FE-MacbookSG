@@ -1,7 +1,13 @@
 "use client";
 
-import { createContext, useEffect, useReducer, type Dispatch, type ReactNode } from "react";
-import { notification } from "antd";
+import {
+  createContext,
+  useEffect,
+  useReducer,
+  useState,
+  type Dispatch,
+  type ReactNode,
+} from "react";
 
 export interface CartProductDetails {
   _id: string;
@@ -22,6 +28,7 @@ export interface CartItem {
 }
 
 export type CartAction =
+  | { type: "HYDRATE"; payload: CartItem[] }
   | { type: "ADD_TO_CART"; payload: Omit<CartItem, "quantityCart"> | CartItem }
   | { type: "REMOVE_FROM_CART"; payload: { _id: string } }
   | { type: "DECREASE_QUANTITY"; payload: { _id: string } };
@@ -35,15 +42,11 @@ const CART_LIMIT = 10;
 
 export const cartReducer = (state: CartItem[], action: CartAction): CartItem[] => {
   switch (action.type) {
+    case "HYDRATE":
+      return action.payload;
     case "ADD_TO_CART": {
       const currentQuantity = state.reduce((total, item) => total + item.quantityCart, 0);
-      if (currentQuantity >= CART_LIMIT) {
-        notification.error({
-          message: "Giới hạn giỏ hàng",
-          description: `Giỏ hàng chỉ cho phép tối đa ${CART_LIMIT} sản phẩm.`,
-        });
-        return state;
-      }
+      if (currentQuantity >= CART_LIMIT) return state;
 
       const existingIndex = state.findIndex((item) => item._id === action.payload._id);
       if (existingIndex >= 0) {
@@ -75,23 +78,37 @@ interface CartProviderProps {
   children: ReactNode;
 }
 
-const readInitialCart = (): CartItem[] => {
-  if (typeof window === "undefined") return [];
+const readStoredCart = (): CartItem[] => {
   try {
     const savedCart = window.localStorage.getItem("cart");
-    return savedCart ? (JSON.parse(savedCart) as CartItem[]) : [];
+    if (!savedCart) return [];
+    const parsed: unknown = JSON.parse(savedCart);
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
   } catch {
     window.localStorage.removeItem("cart");
     return [];
   }
 };
 
+export const CartContext = createContext<CartContextValue>({
+  cart: [],
+  dispatch: () => undefined,
+});
+
 export const CartProvider = ({ children }: CartProviderProps) => {
-  const [cart, dispatch] = useReducer(cartReducer, undefined, readInitialCart);
+  const [cart, dispatch] = useReducer(cartReducer, []);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
-    window.localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+    dispatch({ type: "HYDRATE", payload: readStoredCart() });
+    setIsHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (isHydrated) {
+      window.localStorage.setItem("cart", JSON.stringify(cart));
+    }
+  }, [cart, isHydrated]);
 
   return (
     <CartContext.Provider value={{ cart, dispatch }}>
@@ -99,8 +116,3 @@ export const CartProvider = ({ children }: CartProviderProps) => {
     </CartContext.Provider>
   );
 };
-
-export const CartContext = createContext<CartContextValue>({
-  cart: [],
-  dispatch: () => undefined,
-});
