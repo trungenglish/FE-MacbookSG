@@ -1,57 +1,69 @@
-import axios from 'axios';
+import axios, {
+  type AxiosError,
+  type InternalAxiosRequestConfig,
+} from "axios";
 
-//set config defaults when creating an instance
+interface RetryableRequestConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
+
+interface RefreshTokenResponse {
+  access_token: string;
+}
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
 const instance = axios.create({
-    baseURL: import.meta.env.VITE_BACKEND_URL
+  baseURL: API_BASE_URL,
 });
 
-// Add a request interceptor
-instance.interceptors.request.use(function (config) {
-    // Do something before request is sent
-    config.headers.Authorization = `Bearer ${localStorage.getItem('access_token')}`;
-    return config;
-}, function (error) {
-    // Do something with request error
-    return Promise.reject(error);
-});
-
-// Add a response interceptor
-instance.interceptors.response.use(function (response) {
-    // Any status code that lie within the range of 2xx cause this function to trigger
-    // Do something with response data
-    if (response && response.data) {
-        return response.data;
+instance.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const accessToken = window.localStorage.getItem("access_token");
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
     }
-    return response;
-}, async (error) => {
-    const originalRequest = error.config;
-    // Kiểm tra nếu lỗi là 401 và chưa thử lại
-    if (error.response && error.response.status === 401 && !originalRequest._retry) {
-        originalRequest._retry = true; // Đánh dấu đã thử lại
-
-        try {
-            // Gọi API để refresh token
-            const refreshToken = localStorage.getItem('refresh_token');
-            const response = await axios.post(
-                `${import.meta.env.VITE_BACKEND_URL}/api/v1/user/refresh-token`,
-                { refreshToken }
-            );
-
-            // Lưu access token mới và gửi lại request ban đầu
-            const newAccessToken = response.data.access_token;
-            localStorage.setItem('access_token', newAccessToken);
-            originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-            return instance(originalRequest); // Gửi lại request
-        } catch (refreshError) {
-            console.error('Unable to refresh token:', refreshError);
-            //logout and clear token
-            localStorage.removeItem('access_token');
-            localStorage.removeItem('refresh_token');
-            window.location.href = '/login';
-            return Promise.reject(refreshError);
-        }
-    }
-    return Promise.reject(error);
+  }
+  return config;
 });
+
+instance.interceptors.response.use(
+  (response) => response.data,
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryableRequestConfig | undefined;
+    if (
+      error.response?.status !== 401 ||
+      !originalRequest ||
+      originalRequest._retry ||
+      typeof window === "undefined"
+    ) {
+      return Promise.reject(error);
+    }
+
+    originalRequest._retry = true;
+    const refreshToken = window.localStorage.getItem("refresh_token");
+    if (!refreshToken || !API_BASE_URL) {
+      window.localStorage.removeItem("access_token");
+      window.localStorage.removeItem("refresh_token");
+      return Promise.reject(error);
+    }
+
+    try {
+      const response = await axios.post<RefreshTokenResponse>(
+        `${API_BASE_URL}/api/v1/user/refresh-token`,
+        { refreshToken },
+      );
+      const newAccessToken = response.data.access_token;
+      window.localStorage.setItem("access_token", newAccessToken);
+      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+      return instance(originalRequest);
+    } catch (refreshError) {
+      window.localStorage.removeItem("access_token");
+      window.localStorage.removeItem("refresh_token");
+      window.location.assign("/login");
+      return Promise.reject(refreshError);
+    }
+  },
+);
 
 export default instance;
