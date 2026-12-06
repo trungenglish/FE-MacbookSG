@@ -1,4 +1,4 @@
-import { createContext, useEffect, useReducer, type ReactNode } from "react";
+import { createContext, useEffect, useReducer, type Dispatch, type ReactNode } from "react";
 import { notification } from "antd";
 
 export interface CartProductDetails {
@@ -26,7 +26,7 @@ export type CartAction =
 
 export interface CartContextValue {
   cart: CartItem[];
-  dispatch: React.Dispatch<CartAction>;
+  dispatch: Dispatch<CartAction>;
 }
 
 const CART_LIMIT = 10;
