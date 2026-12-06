@@ -16,6 +16,14 @@
     "plugins": [{ "name": "next" }],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "vite.config.js", "src/App.jsx", "src/main.jsx", "src/pages", "src/routes", "src/service"]
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    "src/app/**/*.ts",
+    "src/app/**/*.tsx",
+    "src/components/layout/site-*.tsx",
+    "src/features/**/*.ts",
+    "src/features/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "src/App.tsx", "src/main.tsx", "src/pages", "src/routes", "src/service", "src/components/Banner", "src/components/HomePage", "src/components/OrderManagement", "src/components/Product", "src/components/TinTuc", "src/components/context", "src/components/layout/Footer.tsx", "src/components/layout/Header.tsx"]
 }
