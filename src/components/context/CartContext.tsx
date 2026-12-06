@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useEffect, useReducer, type Dispatch, type ReactNode } from "react";
 import { notification } from "antd";
 
