@@ -1,4 +1,4 @@
-/** Shared contracts used by the legacy client while features are ported to Next.js. */
+/** Shared contracts used by the storefront while features are migrated. */
 export interface ApiResponse<TData = unknown> {
   EC: number;
   EM?: string;
@@ -13,10 +13,11 @@ export interface AuthUser {
   city?: string;
 }
 
+/** The current legacy login endpoint returns these fields at the response root. */
 export interface LoginResponse {
   EC: number;
   EM?: string;
-  access_token: string;
+  access_token?: string;
   refresh_token?: string;
   user?: AuthUser;
 }
