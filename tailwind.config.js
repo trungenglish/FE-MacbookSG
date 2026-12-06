@@ -9,23 +9,49 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: "#fff4ed", 100: "#ffe6d5", 200: "#ffc9a8",
-          300: "#ffa36f", 400: "#fb8245", 500: "#f36b2b",
-          600: "#e65316", 700: "#bf3e12", 800: "#983418", 900: "#7a2d17"
+          DEFAULT: "#FF5A00",
+          50: "#FFF7ED",
+          100: "#FFEDD5",
+          200: "#FED7AA",
+          300: "#FDBA74",
+          400: "#FB923C",
+          500: "#FF5A00",
+          600: "#EA580C",
+          700: "#C2410C",
+          800: "#9A3412",
+          900: "#7C2D12"
         },
-        ink: "#17191d",
-        paper: "#f7f7f5",
-        surface: "#ffffff",
-        muted: "#73777f",
-        line: "#e7e7e4"
+        ink: "#141416",
+        paper: "#F5F5F7",
+        surface: "#FFFFFF",
+        muted: "#52525B",
+        line: "#E4E4E7",
+        success: "#166534",
+        warning: "#92400E",
+        danger: "#BA1A1A"
       },
-      fontFamily: { sans: ["Arial", "Helvetica", "sans-serif"] },
+      fontFamily: {
+        display: ["Plus Jakarta Sans", "Be Vietnam Pro", "sans-serif"],
+        sans: ["Be Vietnam Pro", "Arial", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"]
+      },
       boxShadow: {
-        soft: "0 12px 40px rgba(23,25,29,.07)",
-        lift: "0 20px 50px rgba(23,25,29,.12)"
+        soft: "0 8px 24px -8px rgba(20,20,22,.10)",
+        lift: "0 16px 36px -12px rgba(20,20,22,.14)"
       },
-      borderRadius: { "4xl": "2rem" },
-      maxWidth: { content: "1280px" }
+      borderRadius: {
+        DEFAULT: "4px",
+        sm: "2px",
+        md: "6px",
+        lg: "8px",
+        full: "9999px"
+      },
+      maxWidth: { content: "1320px" },
+      spacing: { "18": "4.5rem", "22": "5.5rem" },
+      transitionTimingFunction: {
+        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+        "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+      }
     }
   },
   plugins: []
