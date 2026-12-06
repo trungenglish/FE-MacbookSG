@@ -25,17 +25,16 @@ npm run build
 - Type-only/data/utility modules use `.ts`.
 - Styles remain `.css`.
 - JavaScript is disabled in the TypeScript compiler configuration (`allowJs: false`).
-- Do not rename legacy files mechanically; migrate their behavior and types into the Next.js App Router before removing them.
 
 ## Structure
 - `src/app`: routes, layouts and global styles
 - `src/components/ui`: reusable design-system primitives
 - `src/components/layout`: shared storefront chrome
-- `src/features`: domain modules (products, cart, auth, checkout)
+- `src/features`: domain modules
 - `src/lib`: utilities, API clients and constants
 
 ## Design direction
 MINOVA uses a premium technology-store direction with an orange accent and a balanced commercial hierarchy: product discovery, needs-based guidance, clear product information and comparison come first, while promotions and purchase actions remain visible but secondary.
 
-## Migration boundary
-The legacy Vite implementation remains in the repository temporarily as a reference archive. It still contains JavaScript/JSX files and is not part of the active Next.js application. The active Next.js application lives under `src/app`, `src/components`, `src/features` and `src/lib`, and must use TypeScript only. Migrate any required legacy behavior into typed Next.js modules before deleting the old implementation. Backend endpoints and authentication contracts remain unchanged.
+## Legacy frontend migration
+The old Vite/React implementation has been renamed from `.jsx` to `.tsx` and from `.js` to `.ts` under `src/`. These files are retained as a migration archive because they still depend on the old React Router/Vite runtime and have not yet been ported into Next.js App Router. The current TypeScript check intentionally targets the active Next.js application only; it does not claim that the archived legacy screens are type-clean or runnable under Next.js. Port required behavior into typed Next.js modules before removing the archive. Backend endpoints and authentication contracts remain unchanged.
