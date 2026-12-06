@@ -1,22 +1,29 @@
-/** Shared contracts used by the archived Vite client while features are ported to Next.js. */
+/** Shared contracts used by the legacy client while features are ported to Next.js. */
 export interface ApiResponse<TData = unknown> {
   EC: number;
   EM?: string;
-  data: TData;
+  data?: TData;
 }
 
 export interface AuthUser {
   _id?: string;
-  name: string;
-  phone: string;
+  name?: string;
+  phone?: string;
   email?: string;
   city?: string;
 }
 
-export interface AuthPayload {
+export interface LoginResponse {
+  EC: number;
+  EM?: string;
   access_token: string;
   refresh_token?: string;
-  user?: Partial<AuthUser>;
+  user?: AuthUser;
+}
+
+export interface RegisterResponse {
+  EC: number;
+  EM?: string;
 }
 
 export interface Product {
@@ -35,11 +42,7 @@ export interface CartItem extends Product {
   quantityCart: number;
 }
 
-export interface OrderItem {
-  productId: string;
-  quantity: number;
-  [key: string]: unknown;
-}
+export type OrderItem = Record<string, unknown>;
 
 export interface CreateOrderPayload {
   items: OrderItem[];
