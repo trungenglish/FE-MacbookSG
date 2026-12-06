@@ -1,49 +1,72 @@
 "use client";
 
-import { ArrowUpRight, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Headset, Menu, Search, ShoppingCart, ShieldCheck, Truck, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Container } from "@/components/ui/container";
 
 const links = [
-  ["Trang chủ", "/"],
-  ["MacBook", "/products?category=macbook"],
-  ["iPhone", "/products?category=iphone"],
-  ["iPad", "/products?category=ipad"],
+  ["Laptop Apple", "/products?category=apple-laptop"],
+  ["Laptop Windows", "/products?category=windows-laptop"],
   ["Phụ kiện", "/products?category=accessories"],
+  ["Khuyến mãi", "/promotions"],
+  ["Tin công nghệ", "/blog"]
 ];
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[.06] bg-paper/90 backdrop-blur-xl">
-      <Container className="flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" aria-label="MacbookSG trang chủ" className="focus-ring flex items-center gap-2.5 rounded-lg" onClick={() => setMenuOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-sm font-black text-white">M</span>
-          <span className="text-lg font-black tracking-[-.06em]">Macbook<span className="text-brand-600">SG</span></span>
-        </Link>
+    <header className="sticky top-0 z-50 bg-white">
+      <div className="bg-ink text-white">
+        <Container className="flex min-h-8 flex-wrap items-center justify-between gap-x-5 gap-y-1 py-1 text-[10px] font-medium sm:text-xs">
+          <span className="inline-flex items-center gap-2"><Truck size={14} className="text-brand" /> Miễn phí giao hàng toàn quốc cho đơn từ 1.000.000₫</span>
+          <span className="hidden items-center gap-2 md:inline-flex"><ShieldCheck size={14} className="text-brand" /> Bảo hành chính hãng 12 tháng</span>
+          <Link href="/contact" className="inline-flex items-center gap-2 hover:text-orange-200"><Headset size={14} className="text-brand" /> Hỗ trợ tư vấn 24/7</Link>
+        </Container>
+      </div>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
-          {links.map(([label, href]) => <Link key={href} href={href} className="focus-ring rounded text-[13px] font-semibold text-[#5f636b] transition hover:text-brand-700">{label}</Link>)}
+      <div className="border-b border-line">
+        <Container className="flex h-[68px] items-center justify-between gap-4">
+          <Link href="/" aria-label="MINOVA trang chủ" className="focus-ring shrink-0 rounded-sm font-display text-[27px] font-extrabold tracking-[-.075em] text-ink">
+            MINOV<span className="text-brand">A</span>
+          </Link>
+
+          <nav className="hidden items-center gap-6 xl:flex" aria-label="Điều hướng chính">
+            {links.map(([label, href]) => (
+              <Link key={href} href={href} className="focus-ring whitespace-nowrap rounded-sm text-[13px] font-semibold text-ink transition-colors duration-150 hover:text-brand-accessible">
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex min-w-0 items-center justify-end gap-2">
+            <form action="/products" role="search" className="hidden h-10 w-[min(28vw,280px)] items-center gap-2 rounded-full border border-line bg-paper px-3 sm:flex">
+              <Search size={17} className="shrink-0 text-muted" />
+              <input name="q" aria-label="Tìm kiếm sản phẩm" placeholder="Tìm kiếm sản phẩm..." className="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400" />
+            </form>
+            <Link href="/account" aria-label="Tài khoản" className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-accessible"><UserRound size={21}/></Link>
+            <Link href="/cart" aria-label="Giỏ hàng" className="focus-ring relative flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-accessible"><ShoppingCart size={21}/></Link>
+            <button type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-paper xl:hidden">
+              {menuOpen ? <X size={21}/> : <Menu size={21}/>}
+            </button>
+          </div>
+        </Container>
+      </div>
+
+      {menuOpen && (
+        <nav className="border-b border-line bg-white px-4 py-3 shadow-soft xl:hidden" aria-label="Điều hướng di động">
+          <div className="mx-auto grid max-w-content gap-1">
+            <form action="/products" role="search" className="mb-2 flex h-11 items-center gap-2 rounded-md border border-line bg-paper px-3 sm:hidden">
+              <Search size={17} className="text-muted"/>
+              <input name="q" aria-label="Tìm kiếm sản phẩm" placeholder="Tìm kiếm sản phẩm..." className="min-w-0 flex-1 bg-transparent text-sm outline-none"/>
+            </form>
+            {links.map(([label, href]) => (
+              <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-md px-3 py-3 text-sm font-semibold text-ink hover:bg-paper hover:text-brand-accessible">{label}</Link>
+            ))}
+          </div>
         </nav>
-
-        <div className="flex items-center gap-1.5">
-          <Link href="/products" aria-label="Tìm kiếm sản phẩm" className="focus-ring hidden h-10 w-10 items-center justify-center rounded-full text-[#4f535a] hover:bg-black/5 sm:flex"><Search size={19}/></Link>
-          <Link href="/cart" aria-label="Giỏ hàng" className="focus-ring flex h-10 w-10 items-center justify-center rounded-full text-[#4f535a] hover:bg-black/5"><ShoppingBag size={19}/></Link>
-          <Link href="/contact" className="focus-ring hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-xs font-bold text-white hover:bg-[#30343b] sm:inline-flex">Liên hệ <ArrowUpRight size={14}/></Link>
-          <button type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className="focus-ring flex h-10 w-10 items-center justify-center rounded-full text-[#4f535a] hover:bg-black/5 lg:hidden">
-            {menuOpen ? <X size={20}/> : <Menu size={20}/>}
-          </button>
-        </div>
-      </Container>
-
-      {menuOpen && <nav className="border-t border-line bg-paper px-5 py-3 shadow-soft lg:hidden" aria-label="Điều hướng di động">
-        <div className="mx-auto grid max-w-content gap-1">
-          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-semibold text-ink hover:bg-white hover:text-brand-700">{label}</Link>)}
-          <Link href="/contact" onClick={() => setMenuOpen(false)} className="mt-1 rounded-xl bg-brand-500 px-3 py-3 text-center text-sm font-bold text-white">Nhận tư vấn</Link>
-        </div>
-      </nav>}
+      )}
     </header>
   );
 }
