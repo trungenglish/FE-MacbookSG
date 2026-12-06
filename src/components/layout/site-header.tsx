@@ -34,7 +34,7 @@ export function SiteHeader() {
 
           <nav className="hidden items-center gap-6 xl:flex" aria-label="Điều hướng chính">
             {links.map(([label, href]) => (
-              <Link key={href} href={href} className="focus-ring whitespace-nowrap rounded-sm text-[13px] font-semibold text-ink transition-colors duration-150 hover:text-brand-accessible">
+              <Link key={href} href={href} className="focus-ring whitespace-nowrap rounded-sm text-[13px] font-semibold text-ink transition-colors duration-150 hover:text-brand-700">
                 {label}
               </Link>
             ))}
@@ -45,8 +45,8 @@ export function SiteHeader() {
               <Search size={17} className="shrink-0 text-muted" />
               <input name="q" aria-label="Tìm kiếm sản phẩm" placeholder="Tìm kiếm sản phẩm..." className="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400" />
             </form>
-            <Link href="/account" aria-label="Tài khoản" className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-accessible"><UserRound size={21}/></Link>
-            <Link href="/cart" aria-label="Giỏ hàng" className="focus-ring relative flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-accessible"><ShoppingCart size={21}/></Link>
+            <Link href="/account" aria-label="Tài khoản" className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-700"><UserRound size={21}/></Link>
+            <Link href="/cart" aria-label="Giỏ hàng" className="focus-ring relative flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-700"><ShoppingCart size={21}/></Link>
             <button type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-paper xl:hidden">
               {menuOpen ? <X size={21}/> : <Menu size={21}/>}
             </button>
@@ -62,7 +62,7 @@ export function SiteHeader() {
               <input name="q" aria-label="Tìm kiếm sản phẩm" placeholder="Tìm kiếm sản phẩm..." className="min-w-0 flex-1 bg-transparent text-sm outline-none"/>
             </form>
             {links.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-md px-3 py-3 text-sm font-semibold text-ink hover:bg-paper hover:text-brand-accessible">{label}</Link>
+              <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-md px-3 py-3 text-sm font-semibold text-ink hover:bg-paper hover:text-brand-700">{label}</Link>
             ))}
           </div>
         </nav>
