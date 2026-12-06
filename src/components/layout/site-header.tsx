@@ -4,6 +4,7 @@ import { Headset, Menu, Search, ShoppingCart, ShieldCheck, Truck, UserRound, X }
 import Link from "next/link";
 import { useContext, useState } from "react";
 import { CartContext } from "@/components/context/CartContext";
+import { AuthContext } from "@/components/context/AuthContext";
 import { Container } from "@/components/ui/container";
 
 const links = [
@@ -17,6 +18,7 @@ const links = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { cart } = useContext(CartContext);
+  const { user } = useContext(AuthContext);
   const cartItemCount = cart.reduce((total, item) => total + item.quantityCart, 0);
 
   return (
@@ -48,7 +50,7 @@ export function SiteHeader() {
               <Search size={17} className="shrink-0 text-muted" />
               <input name="q" aria-label="Tìm kiếm sản phẩm" placeholder="Tìm kiếm sản phẩm..." className="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400" />
             </form>
-            <Link href="/account" aria-label="Tài khoản" className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-700"><UserRound size={21}/></Link>
+            <Link href={user.isAuthenticated ? "/account" : "/login"} aria-label="Tài khoản" className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-700"><UserRound size={21}/></Link>
             <Link href="/cart" aria-label={`Giỏ hàng, ${cartItemCount} sản phẩm`} className="focus-ring relative flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper hover:text-brand-700"><ShoppingCart size={21}/>{cartItemCount > 0 && <span className="absolute right-0 top-0 flex size-[18px] items-center justify-center rounded-full bg-brand-700 text-[10px] font-bold text-white">{cartItemCount > 99 ? "99+" : cartItemCount}</span>}</Link>
             <button type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-paper xl:hidden">
               {menuOpen ? <X size={21}/> : <Menu size={21}/>}
