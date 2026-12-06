@@ -1,10 +1,14 @@
 import axios from "../axiosCustomize.js";
+import type { CreateOrderPayload, ApiResponse } from "./types";
 
-const createZaloPayment = async (items, quantity, totalPrice, address, note) => {
-    const URL_API = `/api/v1/user/payment-zaloPay`;
-    return axios.post(URL_API, {items, quantity, totalPrice, address, note})
-}
-
-export {
-    createZaloPayment
-}
+export const createZaloPayment = async (
+  items: CreateOrderPayload["items"],
+  quantity: number,
+  totalPrice: number,
+  address: string,
+  note = "",
+) => {
+  const URL_API = "/api/v1/user/payment-zaloPay";
+  const payload: CreateOrderPayload = { items, quantity, totalPrice, address, note };
+  return axios.post<ApiResponse<unknown>, ApiResponse<unknown>, CreateOrderPayload>(URL_API, payload);
+};
