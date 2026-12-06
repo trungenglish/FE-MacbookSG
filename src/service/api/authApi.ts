@@ -1,17 +1,12 @@
 import axios from "../axiosCustomize.js";
+import type { ApiResponse, AuthPayload } from "./types";
 
-const loginAPI = async (phone, password) => {
-    const URL_API = "/api/v1/user/login";
-    const data = { phone, password }
-    return axios.post(URL_API, data)
-}
+export const loginAPI = async (phone: string, password: string) => {
+  const URL_API = "/api/v1/user/login";
+  return axios.post<ApiResponse<AuthPayload>, ApiResponse<AuthPayload>>(URL_API, { phone, password });
+};
 
-const registerAPI = async (name, phone, password) => {
-    const URL_API = "/api/v1/user/register";
-    const data = {name, phone, password}
-    return axios.post(URL_API, data)
-}
-
-export {
-    loginAPI, registerAPI
+export const registerAPI = async (name: string, phone: string, password: string) => {
+  const URL_API = "/api/v1/user/register";
+  return axios.post<ApiResponse<unknown>, ApiResponse<unknown>>(URL_API, { name, phone, password });
 };
